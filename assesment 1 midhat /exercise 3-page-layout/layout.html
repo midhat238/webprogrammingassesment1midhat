@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>J's Gallery</title>
+  <style>
+    /* Reset default browser spacing and set box sizing */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Main body styling */
+    body {
+      background-color: #d6d6d6; /* Light gray background */
+      font-family: Georgia, "Times New Roman", serif; /* Default serif font */
+      color: #000; /* Black text */
+    }
+
+    /* Header section */
+    header {
+      text-align: center; /* Center content */
+      padding: 30px 20px 10px; /* Top, sides, bottom spacing */
+    }
+
+    /* Main title styling */
+    header h1 {
+      font-size: 64px; /* Large title */
+      font-weight: 900; /* Extra bold */
+      letter-spacing: -1px; /* Slightly tighter letters */
+    }
+
+    /* Navigation bar */
+    nav {
+      display: flex; /* Horizontal layout */
+      justify-content: center; /* Center links */
+      gap: 80px; /* Space between links */
+      padding: 14px 0 20px;
+    }
+
+    /* Navigation links */
+    nav a {
+      color: #0000cc; /* Blue links */
+      text-decoration: underline;
+      font-size: 16px;
+      font-family: Arial, sans-serif; /* Sans-serif for nav */
+    }
+
+    /* Hover effect for links */
+    nav a:hover { color: #0000ff; }
+
+    /* Intro section containing text and floating image */
+    .intro {
+      padding: 10px 20px 20px;
+      max-width: 900px; /* Limits text width */
+      margin: 0 auto; /* Centers section */
+      overflow: hidden; /* Clears float */
+    }
+
+    /* Floating image in intro */
+    .intro .float-img {
+      float: right; /* Image floats to the right */
+      margin: 0 0 10px 20px; /* Space around image */
+      width: 380px;
+      height: 370px;
+      object-fit: cover; /* Crops image to fit */
+    }
+
+    /* Intro paragraph styling */
+    .intro p {
+      font-size: 15.5px;
+      line-height: 1.6; /* Improves readability */
+      margin-bottom: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Main gallery container */
+    .gallery-grid { 
+      width: 100%; 
+      margin-top: 10px; 
+    }
+
+    /* Each gallery row uses flexbox */
+    .row { 
+      display: flex; 
+      width: 100%; 
+    }
+
+    /* Individual gallery cell */
+    .row .cell {
+      overflow: hidden; /* Prevents overflow */
+      flex-shrink: 0; /* Prevents shrinking */
+    }
+
+    /* Images and videos inside cells */
+    .row .cell img,
+    .row .cell video {
+      width: 100%; /* Fill container width */
+      height: 100%; /* Fill container height */
+      object-fit: cover; /* Crop to fit neatly */
+      display: block; /* Remove inline spacing */
+    }
+
+    /* First row layout (video + photo) */
+    .row1 .cell-video { width: 60%; height: 240px; }
+    .row1 .cell-photo { width: 40%; height: 240px; }
+
+    /* Second row layout (3 equal images) */
+    .row2 .cell { width: 33.333%; height: 230px; }
+
+    /* Third row layout (wide + narrow image) */
+    .row3 .cell-wide { width: 62%; height: 230px; }
+    .row3 .cell-narrow { width: 38%; height: 230px; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Website Header -->
+  <header>
+    <h1>J's Gallery</h1>
+  </header>
+
+  <!-- Navigation Menu -->
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Gallery</a>
+  </nav>
+
+  <!-- Intro Section with Floating Image -->
+  <div class="intro">
+    <!-- Right-floating image -->
+    <img
+      class="float-img"
+      src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80"
+      alt="Highland cow"
+    />
+
+    <!-- Full introductory paragraphs -->
+    <p>
+      Welcome to J's Gallery, a curated space where art, photography, and creativity come alive. 
+      Here, we explore the beauty of nature, the charm of urban landscapes, and the unique perspectives 
+      of artists from around the world. Every image and video you see is handpicked to evoke emotion, 
+      inspire creativity, and celebrate the endless possibilities of visual storytelling.
+    </p>
+
+    <p>
+      Our gallery is designed to immerse you in the rich textures, colors, and compositions that define modern art. 
+      Whether you’re drawn to serene landscapes, vibrant street photography, or experimental visuals, 
+      you’ll find a collection that resonates with your aesthetic sensibilities. 
+      We believe that every piece tells a story, and our mission is to provide a platform where these stories can be shared with clarity and impact.
+    </p>
+
+    <p>
+      As you explore J's Gallery, you’ll notice the thoughtful balance between images and videos, 
+      allowing dynamic storytelling to complement static visuals. 
+      From sweeping mountain vistas to intimate portraits, each work is meant to spark curiosity, 
+      appreciation, and inspiration. Dive in, explore the collection, and let the art guide your journey.
+    </p>
+  </div>
+
+  <!-- Gallery Grid Section -->
+  <div class="gallery-grid">
+
+    <!-- Row 1: Video + Image -->
+    <div class="row row1">
+      <div class="cell cell-video">
+        <video controls>
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="cell cell-photo">
+        <img
+          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80"
+          alt="Foggy forest road"
+        />
+      </div>
+    </div>
+
+    <!-- Row 2: Three Equal Images -->
+    <div class="row row2">
+      <div class="cell">
+        <img src="https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=800&q=80" alt="Camera lens" />
+      </div>
+      <div class="cell">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Snowy forest" />
+      </div>
+      <div class="cell">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Mountain peaks" />
+      </div>
+    </div>
+
+    <!-- Row 3: Wide + Narrow Image -->
+    <div class="row row3">
+      <div class="cell cell-wide">
+        <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80" alt="Mountain landscape" />
+      </div>
+      <div class="cell cell-narrow">
+        <img src="https://images.pexels.com/photos/139131/pexels-photo-139131.jpeg" alt="Cherry blossoms" />
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
